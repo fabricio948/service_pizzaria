@@ -1,0 +1,22 @@
+# Segredos e variaveis pessoais (regra 2)
+.env
+*.env.local
+
+# Banco SQLite local
+data/
+*.db
+*.db-journal
+*.sqlite
+
+# Build Java / Maven
+target/
+*.class
+*.jar
+
+# IDE e SO
+.idea/
+*.iml
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
