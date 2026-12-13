@@ -11,7 +11,7 @@ Este arquivo só traz as regras principais e diz **qual spec ler em cada situaç
 4. **Ambiente primeiro, código depois.** Antes de qualquer código: container, portas, Java 25, SQLite e conexão verificados (`specs/env/01-container.md`). A Etapa 1 tem duas partes: **1a** fora do container (cria os arquivos) e **1b** dentro dele (roda o checklist). Da Etapa 2 em diante, sempre dentro do container.
 5. **Segredos só em `.env`** (ignorado no git). Manter `.env.example` sem valores reais.
 6. **Dependências sob demanda:** adicionar só quando a etapa precisar e explicar em 1 linha o que é e por que entrou.
-7. **Simples acima de tudo:** código fácil de entender, uma responsabilidade por arquivo, sem truques.
+7. **Simples acima de tudo:** código fácil de entender, uma responsabilidade por arquivo, sem truques. Só criar arquivos previstos em `specs/project/08-structure.md`; se precisar de outro, avisar o Fabricio antes e atualizar esse arquivo.
 
 ## Idioma
 
@@ -38,6 +38,7 @@ Este arquivo só traz as regras principais e diz **qual spec ler em cada situaç
 | Login, JWT e permissões | `specs/project/05-auth.md` |
 | Upload de imagem (Cloudinary) | `specs/project/06-cloudinary.md` |
 | LLM e RAG | `specs/project/07-llm-rag.md` |
+| Fluxo da requisição e responsabilidade de cada arquivo/pasta | `specs/project/08-structure.md` |
 
 ## Ao final do projeto
 

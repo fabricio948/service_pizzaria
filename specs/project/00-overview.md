@@ -36,6 +36,8 @@ pizzaria-java/
     │   ├── mapper/
     │   ├── dto/         records de request e response
     │   ├── model/       entidades e enums
+    │   ├── security/    hash de senha, JWT, interceptor
+    │   ├── storage/     upload de imagem (Cloudinary)
     │   ├── exception/   erros de domínio + handler global
     │   └── rag/         indexação, busca, cliente do LLM
     ├── main/resources/{application.yml, schema.sql}
