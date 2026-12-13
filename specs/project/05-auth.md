@@ -1,0 +1,38 @@
+# Projeto — Autenticação e permissões
+
+Abordagem simples, sem Spring Security completo: um **interceptor** que lê o token e checa a permissão. Fácil de ler e de explicar.
+
+## Peças
+
+| Peça | Função |
+|---|---|
+| `PasswordHasher` (interface + impl BCrypt) | gerar e comparar hash de senha |
+| `TokenService` (interface + impl JWT) | gerar e validar token |
+| `AuthInterceptor` | roda antes do controller nas rotas protegidas |
+| `@AdminOnly` (anotação simples) | marca o endpoint que exige `ADMIN` |
+| `Role` (enum) | `STAFF`, `ADMIN`, com `canManageCatalog()` |
+
+## Fluxo
+
+1. `POST /session` valida e-mail e senha e devolve o token.
+2. Nas rotas protegidas o interceptor lê `Authorization: Bearer <token>`.
+3. Token ausente, inválido ou expirado -> **401**.
+4. Token válido -> o `user_id` (campo `sub` do JWT) fica disponível ao controller.
+5. Rota `@AdminOnly` -> busca o usuário, e se `!role.canManageCatalog()` -> **403**.
+
+Ordem importa: primeiro autentica (401), depois autoriza (403).
+
+## Token
+
+- `sub` = id do usuário; claims extras: name, email.
+- Validade: 2 horas.
+- Segredo vem de `JWT_SECRET` no `.env` (mínimo 32 caracteres, gerado novo, nunca o do projeto antigo).
+
+## Rotas públicas
+
+`POST /user`, `POST /session`, `GET /health`. Todas as demais exigem token.
+
+## Dependências previstas (confirmar na Etapa 4)
+
+- BCrypt: apenas o módulo de criptografia do Spring Security (`spring-security-crypto`), sem o framework inteiro.
+- JWT: uma biblioteca leve (ex.: `jjwt`).
