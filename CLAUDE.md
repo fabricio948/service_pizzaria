@@ -8,7 +8,7 @@ Este arquivo só traz as regras principais e diz **qual spec ler em cada situaç
 1. **Uma etapa por vez.** Nunca criar várias etapas juntas. A etapa atual está em `specs/project/00-overview.md`.
 2. **Etapa só termina** quando: container sobe, testes passam e o trabalho está commitado.
 3. **Ao terminar a etapa:** commitar, explicar em português cada arquivo criado e **parar**. Só avançar depois que o Fabricio revisar e confirmar que fez o `git push`. Claude **nunca** faz push.
-4. **Ambiente primeiro, código depois.** Antes de qualquer código: container, portas, Java 25, SQLite e conexão verificados (`specs/env/01-container.md`).
+4. **Ambiente primeiro, código depois.** Antes de qualquer código: container, portas, Java 25, SQLite e conexão verificados (`specs/env/01-container.md`). A Etapa 1 tem duas partes: **1a** fora do container (cria os arquivos) e **1b** dentro dele (roda o checklist). Da Etapa 2 em diante, sempre dentro do container.
 5. **Segredos só em `.env`** (ignorado no git). Manter `.env.example` sem valores reais.
 6. **Dependências sob demanda:** adicionar só quando a etapa precisar e explicar em 1 linha o que é e por que entrou.
 7. **Simples acima de tudo:** código fácil de entender, uma responsabilidade por arquivo, sem truques.

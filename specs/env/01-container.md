@@ -6,6 +6,16 @@
 
 Nada é instalado no computador, só Docker e VS Code. Java, Maven, SQLite e Claude Code vivem dentro do container.
 
+## Etapa de ambiente em duas partes
+
+| Parte | Onde roda o Claude Code | Faz |
+|---|---|---|
+| **1a** | no computador (fora do container) | cria `.devcontainer/`, `docker-compose.yml`, `.env.example`, valida o Docker e commita |
+| **Dono** | VS Code | abre a pasta com **Reopen in Container** (o primeiro build demora) |
+| **1b** | dentro do container | roda o checklist abaixo, corrige falhas e commita |
+
+A pasta de login do Claude Code (`~/.claude`) é montada no container para não precisar logar a cada rebuild. Da etapa 2 em diante, todo o trabalho é dentro do container.
+
 ## Peças
 
 | Arquivo | Função |
