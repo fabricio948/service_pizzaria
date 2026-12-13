@@ -1,0 +1,40 @@
+# Ambiente — Container e DevContainer
+
+> Spec **reutilizável**: não cita nada específico do projeto pizzaria. Pode ser copiada para outro projeto Java.
+
+## Princípio
+
+Nada é instalado no computador, só Docker e VS Code. Java, Maven, SQLite e Claude Code vivem dentro do container.
+
+## Peças
+
+| Arquivo | Função |
+|---|---|
+| `.devcontainer/Dockerfile` | Imagem com Java 25, Maven, sqlite3, git, curl e Node (para o Claude Code) |
+| `.devcontainer/devcontainer.json` | Diz ao VS Code para abrir o projeto dentro do container, extensões Java e Claude Code no terminal |
+| `docker-compose.yml` | Sobe o serviço da aplicação, portas, volume do banco e `.env` |
+| `.env` / `.env.example` | Variáveis reais (ignorado no git) / modelo sem segredos (versionado) |
+
+## Regras
+
+- O banco SQLite fica em volume/pasta `data/` (ignorada no git), para não perder dados ao recriar o container.
+- A porta da aplicação vem do `.env` (`APP_PORT`).
+- O Claude Code precisa funcionar no terminal **dentro** do DevContainer, e a pasta de login dele deve persistir entre rebuilds.
+- Versões (Java, Spring Boot, imagem base) são confirmadas na hora de criar, nunca assumidas de memória.
+- O Spring Boot não é instalado antes: o projeto nasce com o mínimo e o Claude Code adiciona dependências quando precisar, explicando cada uma.
+
+## Checklist de ambiente (regra 1 — rodar antes de qualquer código)
+
+| # | Verificação | Comando de exemplo | Esperado |
+|---|---|---|---|
+| 1 | Docker disponível | `docker --version`, `docker compose version` | versões exibidas |
+| 2 | Container sobe | `docker compose up -d` e `docker ps` | status `Up` |
+| 3 | Dentro do container | `java -version` | Java 25 |
+| 4 | Maven | `mvn -v` | usa Java 25 |
+| 5 | SQLite | `sqlite3 --version` | versão exibida |
+| 6 | Conexão com o banco | abrir `data/app.db` e rodar `SELECT 1;` | retorna `1` |
+| 7 | Porta livre e mapeada | `docker port <container>` | porta do `.env` mapeada |
+| 8 | Variáveis carregadas | `printenv` das chaves do `.env.example` | todas definidas |
+| 9 | Claude Code | `claude --version` no terminal do container | versão exibida |
+
+Se qualquer item falhar: parar, corrigir e repetir o checklist inteiro. Só então seguir.
