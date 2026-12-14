@@ -76,6 +76,13 @@
             <artifactId>gson</artifactId>
         </dependency>
 
+        <!-- SDK do Cloudinary: upload de imagens de produto -->
+        <dependency>
+            <groupId>com.cloudinary</groupId>
+            <artifactId>cloudinary-http5</artifactId>
+            <version>2.7.0</version>
+        </dependency>
+
         <!-- Testes: JUnit, MockMvc e utilitários do Spring Boot -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

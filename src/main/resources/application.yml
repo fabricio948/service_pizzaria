@@ -2,6 +2,13 @@ server:
   # Porta da API vem do .env (padrão 8080)
   port: ${APP_PORT:8080}
 
+spring:
+  servlet:
+    # Limite de upload de imagem do produto (5 MB; folga para os campos do form)
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
 app:
   database:
     # Banco SQLite fica em data/ (fora do git)
@@ -12,3 +19,8 @@ app:
       secret: ${JWT_SECRET}
       # Token expira em 2 horas (regra 4)
       expiration-hours: 2
+  cloudinary:
+    # Credenciais vêm do .env; padrão vazio evita quebrar a subida
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}

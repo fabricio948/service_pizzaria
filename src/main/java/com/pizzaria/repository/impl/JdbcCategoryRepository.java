@@ -3,6 +3,7 @@ package com.pizzaria.repository.impl;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -33,6 +34,15 @@ public class JdbcCategoryRepository implements CategoryRepository {
                 .param("id", category.getId())
                 .param("name", category.getName())
                 .update();
+    }
+
+    @Override
+    public Optional<Category> findById(String id) {
+        // Busca categoria pelo id (usado para validar produto)
+        return jdbcClient.sql("SELECT id, name FROM categories WHERE id = :id")
+                .param("id", id)
+                .query(CATEGORY_ROW_MAPPER)
+                .optional();
     }
 
     @Override

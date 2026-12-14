@@ -106,7 +106,7 @@ Regra de dependência: `controller -> service -> repository`. Controller nunca f
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `model/Product`, `dto/.../Product*`, `mapper/ProductMapper` | dados; **conversão `BigDecimal` <-> centavos só aqui** |
+| `model/Product`, `dto/.../Product*`, `dto/response/MessageResponse`, `mapper/ProductMapper` | dados; **conversão `BigDecimal` <-> centavos só aqui** |
 | `repository/ProductRepository` + `impl/JdbcProductRepository` | SQL de produtos |
 | `storage/ImageStorage` + `CloudinaryImageStorage` | envia imagem e devolve a URL |
 | `config/CloudinaryConfig` | bean do Cloudinary com as variáveis do `.env` |

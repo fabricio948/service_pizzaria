@@ -18,7 +18,7 @@ API REST de pizzaria em **Java 25 + Spring Boot**, com banco **SQLite**. Recria�
 
 ## Status
 
-Etapas 0, 1a, 1b, 2, 3, 4 e 5 concluídas. Próxima: **Etapa 6 — Produtos**.
+Etapas 0, 1a, 1b, 2, 3, 4, 5 e 6 concluídas. Próxima: **Etapa 7 — Pedidos**.
 Roteiro completo e status em [`specs/project/00-overview.md`](specs/project/00-overview.md).
 
 ## Como rodar
@@ -50,6 +50,10 @@ curl http://localhost:8080/health
 | GET | `/me` | logado | dados do usuário do token (`Authorization: Bearer <token>`) |
 | POST | `/category` | admin | cria categoria (`name`, mínimo 3 caracteres); **201** |
 | GET | `/category` | logado | lista todas as categorias; **200** |
+| POST | `/product` | admin | cria produto via multipart (`name`, `price`, `description`, `category_id`, `file` JPEG/PNG/GIF até 5 MB); **201** |
+| GET | `/products` | logado | lista produtos; `?disabled=false` (padrão) ou `true`; **200** |
+| DELETE | `/product` | admin | soft delete do produto (`?product_id=`); **200** |
+| GET | `/category/product` | logado | lista produtos ativos da categoria (`?category_id=`); **200** |
 
 Exemplo rápido de cadastro e login:
 

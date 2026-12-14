@@ -1,6 +1,7 @@
 package com.pizzaria.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.pizzaria.model.Category;
 
@@ -8,6 +9,8 @@ import com.pizzaria.model.Category;
 public interface CategoryRepository {
 
     void insert(Category category);
+
+    Optional<Category> findById(String id);
 
     List<Category> findAll();
 }
