@@ -18,7 +18,7 @@ API REST de pizzaria em **Java 25 + Spring Boot**, com banco **SQLite**. Recria�
 
 ## Status
 
-Etapas 0, 1a, 1b e 2 concluídas. Próxima: **Etapa 3 — Banco**.
+Etapas 0, 1a, 1b, 2 e 3 concluídas. Próxima: **Etapa 4 — Usuários e login**.
 Roteiro completo e status em [`specs/project/00-overview.md`](specs/project/00-overview.md).
 
 ## Como rodar
@@ -47,6 +47,10 @@ curl http://localhost:8080/health
 - `data/` — banco SQLite local (fora do git)
 - `.devcontainer/` e `docker-compose.yml` — ambiente de desenvolvimento
 - `CLAUDE.md` — regras de trabalho do projeto
+
+## Banco de dados
+
+SQLite em `data/app.db`, criado automaticamente na subida da aplicação a partir de `src/main/resources/schema.sql` (tabelas `users`, `categories`, `products`, `orders`, `items`). Todo `CREATE` usa `IF NOT EXISTS`, então subir várias vezes é seguro. Conexões da aplicação abrem com `PRAGMA foreign_keys = ON`.
 
 ## Documentação
 
