@@ -71,7 +71,7 @@ Status: `[ ]` pendente, `[~]` em andamento, `[x]` pronta (testada, commitada, pu
 | 2 | Esqueleto Spring Boot | `pom.xml`, app sobe, `GET /health` | container sobe + 1 teste passa | [x] |
 | 3 | Banco | `schema.sql`, conexão SQLite, `foreign_keys` ligado | tabelas criadas + teste de conexão | [x] |
 | 4 | Usuários e login | `POST /user`, `POST /session`, `GET /me`, JWT, BCrypt | testes de cadastro, login e 401 | [x] |
-| 5 | Categorias | `POST /category` (admin), `GET /category` | testes de 201, 401 e 403 | [ ] |
+| 5 | Categorias | `POST /category` (admin), `GET /category` | testes de 201, 401 e 403 | [x] |
 | 6 | Produtos | upload Cloudinary, `POST/GET/DELETE /product(s)`, `GET /category/product` | testes + soft delete | [ ] |
 | 7 | Pedidos | os 8 endpoints de pedido e itens | fluxo completo testado | [ ] |
 | 8 | LLM + RAG | `POST /ask` | resposta usando dados do cardápio e pedidos | [ ] |

@@ -18,7 +18,7 @@ API REST de pizzaria em **Java 25 + Spring Boot**, com banco **SQLite**. Recria�
 
 ## Status
 
-Etapas 0, 1a, 1b, 2, 3 e 4 concluídas. Próxima: **Etapa 5 — Categorias**.
+Etapas 0, 1a, 1b, 2, 3, 4 e 5 concluídas. Próxima: **Etapa 6 — Produtos**.
 Roteiro completo e status em [`specs/project/00-overview.md`](specs/project/00-overview.md).
 
 ## Como rodar
@@ -48,6 +48,8 @@ curl http://localhost:8080/health
 | POST | `/user` | público | cadastra usuário (`name`, `email`, `password`); nasce `STAFF`; **201** |
 | POST | `/session` | público | login (`email`, `password`); devolve token JWT; **200** |
 | GET | `/me` | logado | dados do usuário do token (`Authorization: Bearer <token>`) |
+| POST | `/category` | admin | cria categoria (`name`, mínimo 3 caracteres); **201** |
+| GET | `/category` | logado | lista todas as categorias; **200** |
 
 Exemplo rápido de cadastro e login:
 
@@ -61,7 +63,7 @@ curl -X POST http://localhost:8080/session \
   -d '{"email":"maria@exemplo.com","password":"123456"}'
 ```
 
-Rotas logadas exigem `Authorization: Bearer <token>`; token expira em 2 horas. Rotas de admin (a partir da Etapa 5) respondem **403** para usuários `STAFF`.
+Rotas logadas exigem `Authorization: Bearer <token>`; token expira em 2 horas. Rotas de admin respondem **403** para usuários `STAFF`.
 
 ## Estrutura
 
