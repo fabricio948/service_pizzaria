@@ -1,0 +1,53 @@
+# Pizzaria API
+
+API REST de pizzaria em **Java 25 + Spring Boot**, com banco **SQLite**. Recriação de um projeto de referência em TypeScript, com um diferencial: consulta em linguagem natural sobre cardápio e pedidos (LLM + RAG).
+
+## Stack
+
+| Item | Tecnologia |
+|---|---|
+| Linguagem | Java 25 |
+| Framework | Spring Boot 4.2.0 |
+| Build | Maven |
+| Banco | SQLite 3 (`JdbcClient`, SQL escrito à mão) |
+| Auth | JWT + BCrypt |
+| Imagens | Cloudinary |
+| LLM do `POST /ask` | Groq (API no formato OpenAI) |
+| RAG | busca de texto com SQLite FTS5 |
+| Ambiente | Docker + DevContainer no VS Code |
+
+## Status
+
+Etapas 0, 1a, 1b e 2 concluídas. Próxima: **Etapa 3 — Banco**.
+Roteiro completo e status em [`specs/project/00-overview.md`](specs/project/00-overview.md).
+
+## Como rodar
+
+1. Copie `.env.example` para `.env` e preencha os valores (o `.env` não vai para o git).
+2. Abra a pasta no VS Code e use **Reopen in Container**.
+3. Dentro do container:
+
+```bash
+mvn test             # roda os testes
+mvn spring-boot:run  # sobe a API na porta APP_PORT (padrão 8080)
+```
+
+Para conferir se a API está de pé:
+
+```bash
+curl http://localhost:8080/health
+# {"status":"ok"}
+```
+
+## Estrutura
+
+- `src/main/java/com/pizzaria/` — código da aplicação (controllers, services, repositories...)
+- `src/test/java/com/pizzaria/` — testes
+- `specs/` — especificações do ambiente (`specs/env/`) e do projeto (`specs/project/`)
+- `data/` — banco SQLite local (fora do git)
+- `.devcontainer/` e `docker-compose.yml` — ambiente de desenvolvimento
+- `CLAUDE.md` — regras de trabalho do projeto
+
+## Documentação
+
+Regras de negócio, banco, endpoints, autenticação, LLM/RAG e etapas ficam em `specs/project/`. Comece por `specs/project/00-overview.md`.

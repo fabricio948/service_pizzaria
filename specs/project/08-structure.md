@@ -4,6 +4,12 @@ Guia para não misturar responsabilidades. **Só criar arquivos listados aqui.**
 
 Pacote base: `com.pizzaria`. Caminho: `src/main/java/com/pizzaria/`.
 
+## Documentação da raiz
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `README.md` | visão curta do projeto: stack, status, como rodar e estrutura |
+
 ## Fluxo de uma requisição
 
 ```

@@ -20,6 +20,7 @@ API REST de pizzaria (usuários, categorias, produtos, pedidos e itens), recria�
 ```
 pizzaria-java/
 ├── CLAUDE.md
+├── README.md
 ├── specs/{env,project}/
 ├── .devcontainer/{Dockerfile,devcontainer.json}
 ├── docker-compose.yml
