@@ -1,6 +1,6 @@
 # Projeto — Autenticação e permissões
 
-Abordagem simples, sem Spring Security completo: um **interceptor** que lê o token e checa a permissão. Fácil de ler e de explicar.
+Abordagem simples: usamos do Spring Security **apenas** o módulo de criptografia (`spring-security-crypto`) para o BCrypt. O framework completo (`spring-boot-starter-security`) **não** é usado — a autenticação é feita por um **interceptor** que lê o token e checa a permissão. Assim o fluxo fica explícito no código, em vez de escondido em configuração: fácil de ler e de explicar.
 
 ## Peças
 
@@ -34,5 +34,5 @@ Ordem importa: primeiro autentica (401), depois autoriza (403).
 
 ## Dependências previstas (confirmar na Etapa 4)
 
-- BCrypt: apenas o módulo de criptografia do Spring Security (`spring-security-crypto`), sem o framework inteiro.
-- JWT: uma biblioteca leve (ex.: `jjwt`).
+- `spring-security-crypto`: só o módulo de criptografia do Spring Security, usado para o BCrypt. O framework completo (`spring-boot-starter-security`) **não** é adicionado.
+- `jjwt`: biblioteca leve para gerar e validar o JWT.
