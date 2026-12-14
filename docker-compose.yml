@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    working_dir: /workspace
+    # Mantém o container ligado enquanto o VS Code está conectado
+    command: sleep infinity
+    volumes:
+      # Código do projeto (inclui data/ do banco SQLite)
+      - .:/workspace
+      # Login do Claude Code persistente entre rebuilds
+      - ${HOME}/.claude:/home/ubuntu/.claude
+    ports:
+      # Porta da aplicação vinda do .env
+      - "${APP_PORT}:${APP_PORT}"
+    env_file:
+      - .env

@@ -1,0 +1,16 @@
+{
+  "name": "Pizzaria Java",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "ubuntu",
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "mkdir -p data",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    }
+  }
+}
