@@ -73,7 +73,7 @@ Status: `[ ]` pendente, `[~]` em andamento, `[x]` pronta (testada, commitada, pu
 | 4 | Usuários e login | `POST /user`, `POST /session`, `GET /me`, JWT, BCrypt | testes de cadastro, login e 401 | [x] |
 | 5 | Categorias | `POST /category` (admin), `GET /category` | testes de 201, 401 e 403 | [x] |
 | 6 | Produtos | upload Cloudinary, `POST/GET/DELETE /product(s)`, `GET /category/product` | testes + soft delete | [x] |
-| 7 | Pedidos | os 8 endpoints de pedido e itens | fluxo completo testado | [ ] |
+| 7 | Pedidos | os 8 endpoints de pedido e itens | fluxo completo testado | [x] |
 | 8 | LLM + RAG | `POST /ask` | resposta usando dados do cardápio e pedidos | [ ] |
 | 9 | Fechamento | `Dicas.md` e `Contexto.md` do novo projeto | dono revisa | [ ] |
 

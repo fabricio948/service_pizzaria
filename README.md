@@ -18,7 +18,7 @@ API REST de pizzaria em **Java 25 + Spring Boot**, com banco **SQLite**. Recria�
 
 ## Status
 
-Etapas 0, 1a, 1b, 2, 3, 4, 5 e 6 concluídas. Próxima: **Etapa 7 — Pedidos**.
+Etapas 0, 1a, 1b, 2, 3, 4, 5, 6 e 7 concluídas. Próxima: **Etapa 8 — LLM + RAG**.
 Roteiro completo e status em [`specs/project/00-overview.md`](specs/project/00-overview.md).
 
 ## Como rodar
@@ -54,6 +54,14 @@ curl http://localhost:8080/health
 | GET | `/products` | logado | lista produtos; `?disabled=false` (padrão) ou `true`; **200** |
 | DELETE | `/product` | admin | soft delete do produto (`?product_id=`); **200** |
 | GET | `/category/product` | logado | lista produtos ativos da categoria (`?category_id=`); **200** |
+| POST | `/order` | logado | cria pedido (`table`, `name` opcional); nasce rascunho; **201** |
+| GET | `/orders` | logado | lista pedidos; filtro opcional `?draft=`; **200** |
+| POST | `/order/add` | logado | adiciona item (`order_id`, `product_id`, `amount`); **201** |
+| DELETE | `/order/remove` | logado | remove item (`?item_id=`); **200** |
+| GET | `/order/detail` | logado | pedido com itens e total (`?order_id=`); **200** |
+| PUT | `/order/send` | logado | sai do rascunho e grava o nome (`order_id`, `name`); **200** |
+| PUT | `/order/finish` | logado | fecha o pedido (`order_id`); **200** |
+| DELETE | `/order` | logado | exclui pedido e itens (`?order_id=`); **200** |
 
 Exemplo rápido de cadastro e login:
 
