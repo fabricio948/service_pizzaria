@@ -44,6 +44,20 @@ pizzaria-java/
     └── test/java/com/pizzaria/
 ```
 
+## Variáveis do `.env`
+
+Todas ficam no `.env` (fora do git); o `.env.example` repete só os nomes, sem valores.
+
+| Grupo | Variáveis |
+|---|---|
+| Aplicação | `APP_PORT` (porta da API, ex.: 8080) |
+| Auth | `JWT_SECRET` (mínimo 32 caracteres, gerado novo) |
+| Cloudinary | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` |
+| Groq (LLM do `POST /ask`) | `GROQ_API_KEY`, `GROQ_BASE_URL`, `GROQ_MODEL` |
+| Claude Code + DeepSeek | `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`, `ANTHROPIC_SMALL_FAST_MODEL`, `DISABLE_AUTOUPDATER` |
+
+Os valores reais são só do dono e nunca vão para o git. O `docker-compose.yml` repassa o `.env` ao container para que a aplicação e o Claude Code usem as mesmas variáveis.
+
 ## Etapas
 
 Status: `[ ]` pendente, `[~]` em andamento, `[x]` pronta (testada, commitada, push feito pelo dono).

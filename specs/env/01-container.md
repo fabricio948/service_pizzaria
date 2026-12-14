@@ -25,6 +25,12 @@ A pasta de login do Claude Code (`~/.claude`) é montada no container para não 
 | `docker-compose.yml` | Sobe o serviço da aplicação, portas, volume do banco e `.env` |
 | `.env` / `.env.example` | Variáveis reais (ignorado no git) / modelo sem segredos (versionado) |
 
+## Variáveis do `.env`
+
+- `.env` guarda os valores reais e fica fora do git; `.env.example` (versionado) lista só os nomes, sem valores.
+- O `docker-compose.yml` repassa o `.env` ao container (`env_file`), então as variáveis ficam disponíveis para a aplicação e para o terminal (inclusive o Claude Code).
+- Claude Code com provedor alternativo (ex.: DeepSeek, API compatível com a Anthropic) é configurado pelas variáveis no `.env`: `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`, `ANTHROPIC_SMALL_FAST_MODEL`, `DISABLE_AUTOUPDATER=1`. Assim o Claude Code já usa esse provedor dentro do container, sem configuração manual.
+
 ## Regras
 
 - O banco SQLite fica em volume/pasta `data/` (ignorada no git), para não perder dados ao recriar o container.
