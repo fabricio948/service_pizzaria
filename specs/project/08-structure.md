@@ -8,7 +8,7 @@ Pacote base: `com.pizzaria`. Caminho: `src/main/java/com/pizzaria/`.
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `README.md` | visão curta do projeto: stack, status, como rodar e estrutura |
+| `README.md` | visão curta do projeto: stack, status, como rodar, estrutura e o que já está disponível (endpoints, comandos, dependências); **atualizar ao fim de cada etapa** |
 
 ## Fluxo de uma requisição
 

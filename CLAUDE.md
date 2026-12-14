@@ -12,6 +12,7 @@ Este arquivo só traz as regras principais e diz **qual spec ler em cada situaç
 5. **Segredos só em `.env`** (ignorado no git). Manter `.env.example` sem valores reais.
 6. **Dependências sob demanda:** adicionar só quando a etapa precisar e explicar em 1 linha o que é e por que entrou.
 7. **Simples acima de tudo:** código fácil de entender, uma responsabilidade por arquivo, sem truques. Só criar arquivos previstos em `specs/project/08-structure.md`; se precisar de outro, avisar o Fabricio antes e atualizar esse arquivo.
+8. **README sempre atualizado (prioridade):** antes de começar uma etapa, ler o `README.md` para saber o que já existe e o que será usado; ao terminar a etapa, atualizar o `README.md` (status, comandos, endpoints e dependências/tecnologias em uso) junto com o commit.
 
 ## Idioma
 

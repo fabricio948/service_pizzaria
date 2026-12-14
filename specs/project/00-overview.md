@@ -80,3 +80,5 @@ Status: `[ ]` pendente, `[~]` em andamento, `[x]` pronta (testada, commitada, pu
 ## Regra de avanço
 
 Seguir `specs/env/03-workflow.md`: commit, explicação, parar, esperar o push do dono.
+
+A cada etapa: ler o `README.md` antes de começar e atualizá-lo ao terminar (status, comandos, endpoints, dependências).
