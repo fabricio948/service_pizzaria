@@ -162,6 +162,19 @@ class ProductControllerTest {
     }
 
     @Test
+    void createWithInvalidPriceFormatReturns400() throws Exception {
+        String token = adminToken("admin-invalid-price@test.com");
+        String categoryId = createCategory(token);
+
+        HttpResponse<String> response = postMultipart("/product", token,
+                productFields("Pizza", "abc", "Descrição", categoryId),
+                "pizza.png", new byte[]{1}, "image/png");
+
+        assertEquals(400, response.statusCode());
+        assertTrue(response.body().contains("valor inválido"));
+    }
+
+    @Test
     void createWhenImageStorageFailsReturns502() throws Exception {
         String token = adminToken("admin-storage-fail@test.com");
         String categoryId = createCategory(token);
@@ -195,6 +208,20 @@ class ProductControllerTest {
         JsonArray byCategory = getJsonArray("/category/product?category_id=" + categoryId, token);
         assertFalse(containsId(byCategory, productA));
         assertTrue(containsId(byCategory, productB));
+    }
+
+    @Test
+    void deleteAsStaffReturns403() throws Exception {
+        String adminToken = adminToken("admin-staff-delete@test.com");
+        String categoryId = createCategory(adminToken);
+        String productId = createProduct(adminToken, categoryId, "Pizza A");
+        register("staff-delete-product@test.com");
+        String staffToken = login("staff-delete-product@test.com", "123456");
+
+        HttpResponse<String> response = delete("/product?product_id=" + productId, staffToken);
+
+        assertEquals(403, response.statusCode());
+        assertTrue(containsId(getJsonArray("/products", adminToken), productId));
     }
 
     @Test

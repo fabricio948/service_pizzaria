@@ -58,6 +58,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/product")
+    @AdminOnly
     public MessageResponse delete(@RequestParam("product_id") String productId) {
         return productService.delete(productId);
     }

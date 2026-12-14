@@ -21,8 +21,8 @@ public class CloudinaryImageStorage implements ImageStorage {
 
     @Override
     public String upload(byte[] bytes, String fileName) {
-        // Nome único na pasta products: <timestamp>-<arquivo>
-        String publicId = System.currentTimeMillis() + "-" + fileName;
+        // Nome único na pasta products: <timestamp>-<arquivo sem extensão>
+        String publicId = System.currentTimeMillis() + "-" + withoutExtension(fileName);
         Map<String, Object> options = Map.of(
                 "folder", FOLDER,
                 "public_id", publicId,
@@ -41,5 +41,11 @@ public class CloudinaryImageStorage implements ImageStorage {
             // Qualquer erro do SDK vira erro de serviço externo (502)
             throw new ExternalServiceException("Falha ao enviar imagem para o Cloudinary");
         }
+    }
+
+    // Remove a extensão para o Cloudinary não repetir (.png.png)
+    private String withoutExtension(String fileName) {
+        int dot = fileName.lastIndexOf('.');
+        return dot > 0 ? fileName.substring(0, dot) : fileName;
     }
 }
