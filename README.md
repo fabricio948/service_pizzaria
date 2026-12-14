@@ -25,7 +25,8 @@ Roteiro completo e status em [`specs/project/00-overview.md`](specs/project/00-o
 
 1. Copie `.env.example` para `.env` e preencha os valores (o `.env` não vai para o git).
 2. Abra a pasta no VS Code e use **Reopen in Container**.
-3. Dentro do container:
+3. Sempre que criar ou alterar uma variável no `.env`, recrie o container (**Dev Containers: Rebuild Container**; ou no host `docker compose up -d --force-recreate`) — o `env_file` só é lido na criação do container.
+4. Dentro do container:
 
 ```bash
 mvn test             # roda os testes

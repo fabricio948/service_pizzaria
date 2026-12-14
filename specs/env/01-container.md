@@ -29,6 +29,7 @@ A pasta de login do Claude Code (`~/.claude`) é montada no container para não 
 
 - `.env` guarda os valores reais e fica fora do git; `.env.example` (versionado) lista só os nomes, sem valores.
 - O `docker-compose.yml` repassa o `.env` ao container (`env_file`), então as variáveis ficam disponíveis para a aplicação e para o terminal (inclusive o Claude Code).
+- **O `env_file` só é lido na criação do container.** Sempre que criar ou alterar uma variável no `.env` (inclusive preencher uma que estava vazia), é obrigatório **recriar o container** para a mudança valer: no VS Code, **Dev Containers: Rebuild Container** (ou, no host, `docker compose up -d --force-recreate`). Depois, confirmar dentro do container com `printenv <NOME_DA_VARIAVEL>` (ou `echo ${#VAR}` para segredo). Sem recriar, a aplicação continua vendo o valor antigo/vazio.
 - Claude Code com provedor alternativo (ex.: DeepSeek, API compatível com a Anthropic) é configurado pelas variáveis no `.env`: `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`, `ANTHROPIC_SMALL_FAST_MODEL`, `DISABLE_AUTOUPDATER=1`. Assim o Claude Code já usa esse provedor dentro do container, sem configuração manual.
 
 ## Regras
