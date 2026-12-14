@@ -6,3 +6,9 @@ app:
   database:
     # Banco SQLite fica em data/ (fora do git)
     path: data/app.db
+  security:
+    jwt:
+      # Segredo vem do .env (mínimo 32 caracteres)
+      secret: ${JWT_SECRET}
+      # Token expira em 2 horas (regra 4)
+      expiration-hours: 2

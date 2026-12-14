@@ -30,6 +30,7 @@ class DatabaseConfigTest {
     @DynamicPropertySource
     static void databasePath(DynamicPropertyRegistry registry) {
         registry.add("app.database.path", () -> DATABASE_FILE.toString());
+        registry.add("app.security.jwt.secret", () -> "test-secret-used-only-in-tests-0123456789");
     }
 
     @Autowired

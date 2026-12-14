@@ -13,7 +13,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 // Sobe a aplicação numa porta aleatória e confirma que GET /health responde 200
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "app.security.jwt.secret=test-secret-used-only-in-tests-0123456789")
 class HealthControllerTest {
 
     @LocalServerPort

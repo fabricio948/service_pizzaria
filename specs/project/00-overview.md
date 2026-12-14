@@ -70,7 +70,7 @@ Status: `[ ]` pendente, `[~]` em andamento, `[x]` pronta (testada, commitada, pu
 | 1b | Ambiente: checklist (Claude Code dentro do container) | Java 25, Maven, SQLite, portas, `.env`, banco e Claude Code verificados | checklist de `specs/env/01-container.md` verde | [x] |
 | 2 | Esqueleto Spring Boot | `pom.xml`, app sobe, `GET /health` | container sobe + 1 teste passa | [x] |
 | 3 | Banco | `schema.sql`, conexão SQLite, `foreign_keys` ligado | tabelas criadas + teste de conexão | [x] |
-| 4 | Usuários e login | `POST /user`, `POST /session`, `GET /me`, JWT, BCrypt | testes de cadastro, login e 401 | [ ] |
+| 4 | Usuários e login | `POST /user`, `POST /session`, `GET /me`, JWT, BCrypt | testes de cadastro, login e 401 | [x] |
 | 5 | Categorias | `POST /category` (admin), `GET /category` | testes de 201, 401 e 403 | [ ] |
 | 6 | Produtos | upload Cloudinary, `POST/GET/DELETE /product(s)`, `GET /category/product` | testes + soft delete | [ ] |
 | 7 | Pedidos | os 8 endpoints de pedido e itens | fluxo completo testado | [ ] |
