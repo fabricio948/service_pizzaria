@@ -67,7 +67,7 @@ Status: `[ ]` pendente, `[~]` em andamento, `[x]` pronta (testada, commitada, pu
 | 0 | Documentação | repo, `CLAUDE.md`, `specs/` | commits `docs:` feitos | [x] |
 | 1a | Ambiente: arquivos (Claude Code no host) | `.devcontainer/`, `docker-compose.yml`, `.env.example`; Docker validado no host | arquivos commitados; dono abre com "Reopen in Container" | [x] |
 | 1b | Ambiente: checklist (Claude Code dentro do container) | Java 25, Maven, SQLite, portas, `.env`, banco e Claude Code verificados | checklist de `specs/env/01-container.md` verde | [x] |
-| 2 | Esqueleto Spring Boot | `pom.xml`, app sobe, `GET /health` | container sobe + 1 teste passa | [ ] |
+| 2 | Esqueleto Spring Boot | `pom.xml`, app sobe, `GET /health` | container sobe + 1 teste passa | [x] |
 | 3 | Banco | `schema.sql`, conexão SQLite, `foreign_keys` ligado | tabelas criadas + teste de conexão | [ ] |
 | 4 | Usuários e login | `POST /user`, `POST /session`, `GET /me`, JWT, BCrypt | testes de cadastro, login e 401 | [ ] |
 | 5 | Categorias | `POST /category` (admin), `GET /category` | testes de 201, 401 e 403 | [ ] |
