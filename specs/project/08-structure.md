@@ -88,7 +88,7 @@ Regra de dependência: `controller -> service -> repository`. Controller nunca f
 | `security/TokenService` + `JwtTokenService` | gerar e validar JWT |
 | `security/AuthInterceptor` | exige token nas rotas protegidas |
 | `security/AdminOnly` | anotação que marca rota de admin |
-| `config/WebConfig` | registra o interceptor |
+| `config/WebConfig` | registra o interceptor e o CORS (origens, métodos e cabeçalhos permitidos) |
 | `controller/UserController` | `POST /user`, `GET /me` |
 | `controller/AuthController` | `POST /session` |
 | `exception/*` e `GlobalExceptionHandler` | exceções de domínio e JSON de erro padrão (as demais nascem quando a etapa precisar) |
@@ -124,6 +124,14 @@ Regra de dependência: `controller -> service -> repository`. Controller nunca f
 | `service/OrderService` + `impl` | criar, listar, detalhar, enviar, finalizar, deletar |
 | `service/OrderItemService` + `impl` | adicionar e remover item |
 | `controller/OrderController` | os 8 endpoints de pedido |
+
+### CORS (transversal, antes da Etapa 8)
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `config/WebConfig` (já existe) | libera CORS para o frontend (origens, métodos e cabeçalhos) |
+| `security/AuthInterceptor` (já existe) | deixa o preflight `OPTIONS` passar sem token |
+| `config/CorsConfigTest` (teste) | preflight sem token e rota protegida com cabeçalho CORS |
 
 ### Etapa 8 — LLM e RAG
 

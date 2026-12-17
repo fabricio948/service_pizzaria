@@ -11,6 +11,7 @@ API REST de pizzaria (usuários, categorias, produtos, pedidos e itens), recria�
 | Banco | SQLite3 com `JdbcClient` (SQL escrito à mão) |
 | Auth | JWT + BCrypt |
 | Imagens | Cloudinary |
+| Frontend | CORS liberado via `CORS_ALLOWED_ORIGINS` |
 | LLM | Groq (API compatível com a da OpenAI) |
 | RAG | busca de texto com SQLite FTS5 |
 | Ambiente | Docker + DevContainer no VS Code |
@@ -51,7 +52,7 @@ Todas ficam no `.env` (fora do git); o `.env.example` repete só os nomes, sem v
 
 | Grupo | Variáveis |
 |---|---|
-| Aplicação | `APP_PORT` (porta da API, ex.: 8080) |
+| Aplicação | `APP_PORT` (porta da API, ex.: 8080), `CORS_ALLOWED_ORIGINS` (origens do frontend, padrão `*`) |
 | Auth | `JWT_SECRET` (mínimo 32 caracteres, gerado novo) |
 | Cloudinary | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` |
 | Groq (LLM do `POST /ask`) | `GROQ_API_KEY`, `GROQ_BASE_URL`, `GROQ_MODEL` |
@@ -74,7 +75,7 @@ Status: `[ ]` pendente, `[~]` em andamento, `[x]` pronta (testada, commitada, pu
 | 5 | Categorias | `POST /category` (admin), `GET /category` | testes de 201, 401 e 403 | [x] |
 | 6 | Produtos | upload Cloudinary, `POST/GET/DELETE /product(s)`, `GET /category/product` | testes + soft delete | [x] |
 | 7 | Pedidos | os 8 endpoints de pedido e itens | fluxo completo testado | [x] |
-| 8 | LLM + RAG | `POST /ask` | resposta usando dados do cardápio e pedidos | [ ] |
+| 8 | LLM + RAG | CORS para o frontend + `POST /ask` | preflight liberado; resposta usando dados do cardápio e pedidos | [ ] |
 | 9 | Fechamento | `Dicas.md` e `Contexto.md` do novo projeto | dono revisa | [ ] |
 
 ## Regra de avanço

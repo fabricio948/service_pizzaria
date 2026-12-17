@@ -45,3 +45,20 @@ Mesmas 17 rotas do projeto de referência, agora com códigos HTTP padronizados.
 ## Cabeçalho de autenticação
 
 `Authorization: Bearer <token>` em todas as rotas **L** e **A**. Detalhes em `05-auth.md`.
+
+## CORS (acesso pelo frontend)
+
+O frontend roda em outra origem (outra porta, host ou máquina), então o navegador faz um **preflight** (`OPTIONS`) antes das requisições que usam `Authorization`. A API libera isso em `config/WebConfig` (`addCorsMappings`).
+
+| Item | Valor |
+|---|---|
+| Origens | `CORS_ALLOWED_ORIGINS` no `.env`; lista separada por vírgula; padrão `*` (qualquer origem) |
+| Métodos | `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS` |
+| Cabeçalhos permitidos | `Authorization`, `Content-Type` |
+| Credenciais (cookies) | Não — a API usa token no cabeçalho `Authorization: Bearer <token>` |
+| Cache do preflight | 3600 segundos |
+
+- O preflight `OPTIONS` passa sem token; as requisições reais continuam protegidas pelo `AuthInterceptor` (401 sem token, 403 sem ser `ADMIN`).
+- Para restringir em produção, troque `*` pela origem do front, ex.: `CORS_ALLOWED_ORIGINS=http://localhost:5173`.
+- A API já escuta em todas as interfaces (`0.0.0.0`) e o `docker-compose.yml` publica `APP_PORT` no host, então o front consegue chamar `http://<host>:<APP_PORT>` de fora do container.
+- Depois de mudar `CORS_ALLOWED_ORIGINS` no `.env`, recrie o container para a variável valer.

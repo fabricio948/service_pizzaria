@@ -12,6 +12,7 @@ API REST de pizzaria em **Java 25 + Spring Boot**, com banco **SQLite**. Recria�
 | Banco | SQLite 3 (`JdbcClient`, SQL escrito à mão) |
 | Auth | JWT + BCrypt |
 | Imagens | Cloudinary |
+| Frontend | CORS liberado (origens em `CORS_ALLOWED_ORIGINS`) |
 | LLM do `POST /ask` | Groq (API no formato OpenAI) |
 | RAG | busca de texto com SQLite FTS5 |
 | Ambiente | Docker + DevContainer no VS Code |
@@ -76,6 +77,18 @@ curl -X POST http://localhost:8080/session \
 ```
 
 Rotas logadas exigem `Authorization: Bearer <token>`; token expira em 2 horas. Rotas de admin respondem **403** para usuários `STAFF`.
+
+## CORS e acesso pelo frontend
+
+A API aceita requisições de um frontend em outra origem (outra porta, host ou máquina):
+
+- Origens permitidas: variável `CORS_ALLOWED_ORIGINS` do `.env`, separadas por vírgula. O padrão é `*` (qualquer origem); para restringir, ex.: `CORS_ALLOWED_ORIGINS=http://localhost:5173`.
+- Métodos: `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`. Cabeçalhos: `Authorization` e `Content-Type`.
+- O preflight `OPTIONS` passa sem token; as rotas protegidas continuam exigindo `Authorization: Bearer <token>`. Não usamos cookies, então credentials não são necessárias.
+- A API escuta em `0.0.0.0` e o `docker-compose.yml` publica `APP_PORT` no host: o front acessa `http://<host>:<APP_PORT>`.
+- Depois de alterar `CORS_ALLOWED_ORIGINS`, recrie o container.
+
+Detalhes em [`specs/project/03-endpoints.md`](specs/project/03-endpoints.md).
 
 ## Estrutura
 
