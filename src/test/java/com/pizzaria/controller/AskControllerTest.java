@@ -131,6 +131,16 @@ class AskControllerTest {
     }
 
     @Test
+    void unknownRouteReturns404() throws Exception {
+        String token = staffToken("ask-unknown-route@test.com");
+
+        HttpResponse<String> response = get("/nao-existe", token);
+
+        assertEquals(404, response.statusCode());
+        assertTrue(response.body().contains("Rota não encontrada"));
+    }
+
+    @Test
     void llmFailureReturns502() throws Exception {
         String token = staffToken("ask-fail@test.com");
         fakeLlmClient.failure = new ExternalServiceException(
@@ -194,6 +204,15 @@ class AskControllerTest {
                 """.formatted(email), null);
         assertEquals(200, login.statusCode());
         return JsonParser.parseString(login.body()).getAsJsonObject().get("token").getAsString();
+    }
+
+    private HttpResponse<String> get(String path, String token) throws Exception {
+        HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
+                .GET();
+        if (token != null) {
+            builder.header("Authorization", "Bearer " + token);
+        }
+        return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
     }
 
     private HttpResponse<String> post(String path, String json, String token) throws Exception {
