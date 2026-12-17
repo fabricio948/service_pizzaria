@@ -54,3 +54,10 @@ CREATE TABLE IF NOT EXISTS items (
 -- Índices nas chaves estrangeiras, para buscas por pedido/categoria
 CREATE INDEX IF NOT EXISTS idx_products_category ON products(category_id);
 CREATE INDEX IF NOT EXISTS idx_items_order       ON items(order_id);
+
+-- Índice de busca textual (FTS5) usado pelo RAG do POST /ask
+CREATE VIRTUAL TABLE IF NOT EXISTS knowledge_fts USING fts5(
+    source_type,
+    source_id UNINDEXED,
+    content
+);

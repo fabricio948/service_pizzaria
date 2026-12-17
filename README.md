@@ -19,7 +19,7 @@ API REST de pizzaria em **Java 25 + Spring Boot**, com banco **SQLite**. Recria�
 
 ## Status
 
-Etapas 0, 1a, 1b, 2, 3, 4, 5, 6 e 7 concluídas. Próxima: **Etapa 8 — LLM + RAG**.
+Etapas 0, 1a, 1b, 2, 3, 4, 5, 6 e 7 concluídas. **Etapa 8 — LLM + RAG** implementada (CORS + `POST /ask`), aguardando revisão e push. Próxima: Etapa 9 — Fechamento.
 Roteiro completo e status em [`specs/project/00-overview.md`](specs/project/00-overview.md).
 
 ## Como rodar
@@ -63,6 +63,7 @@ curl http://localhost:8080/health
 | PUT | `/order/send` | logado | sai do rascunho e grava o nome (`order_id`, `name`); **200** |
 | PUT | `/order/finish` | logado | fecha o pedido (`order_id`); **200** |
 | DELETE | `/order` | logado | exclui pedido e itens (`?order_id=`); **200** |
+| POST | `/ask` | logado | pergunta em linguagem natural (`question`, até 500 caracteres) sobre cardápio e pedidos; usa RAG + Groq; **200** |
 
 Exemplo rápido de cadastro e login:
 
@@ -101,7 +102,21 @@ Detalhes em [`specs/project/03-endpoints.md`](specs/project/03-endpoints.md).
 
 ## Banco de dados
 
-SQLite em `data/app.db`, criado automaticamente na subida da aplicação a partir de `src/main/resources/schema.sql` (tabelas `users`, `categories`, `products`, `orders`, `items`). Todo `CREATE` usa `IF NOT EXISTS`, então subir várias vezes é seguro. Conexões da aplicação abrem com `PRAGMA foreign_keys = ON`.
+SQLite em `data/app.db`, criado automaticamente na subida da aplicação a partir de `src/main/resources/schema.sql` (tabelas `users`, `categories`, `products`, `orders`, `items` e a tabela virtual `knowledge_fts` do FTS5). Todo `CREATE` usa `IF NOT EXISTS`, então subir várias vezes é seguro. Conexões da aplicação abrem com `PRAGMA foreign_keys = ON`.
+
+## Perguntas com LLM (`POST /ask`)
+
+Antes de responder, a API recarrega o índice FTS5 com produtos ativos e pedidos (sem e-mail, senha ou hash), busca até 5 trechos relevantes para a pergunta e calcula em SQL os totais exatos de vendas de hoje e de pedidos abertos. O contexto e a pergunta vão para o Groq, que responde só com base nesses dados. Falha do Groq responde **502**.
+
+Variáveis usadas (já no `.env`): `GROQ_API_KEY`, `GROQ_BASE_URL` e `GROQ_MODEL`. Depois de mudar alguma delas, recrie o container. Testes usam um `LlmClient` falso, sem internet.
+
+```bash
+curl -X POST http://localhost:8080/ask \
+  -H "Authorization: Bearer <token>" \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"Qual pizza tem calabresa?"}'
+# {"answer":"..."}
+```
 
 ## Documentação
 
