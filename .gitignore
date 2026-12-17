@@ -20,3 +20,7 @@ target/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Documentos pessoais de fechamento (fora do git)
+Dicas.md
+Contexto.md

@@ -19,7 +19,7 @@ API REST de pizzaria em **Java 25 + Spring Boot**, com banco **SQLite**. Recria�
 
 ## Status
 
-Etapas 0, 1a, 1b, 2, 3, 4, 5, 6 e 7 concluídas. **Etapa 8 — LLM + RAG** implementada (CORS + `POST /ask`), aguardando revisão e push. Próxima: Etapa 9 — Fechamento.
+Etapas 0 a 8 concluídas e com push. Os documentos pessoais de fechamento (`Dicas.md` e `Contexto.md`) ficam apenas locais, fora do git.
 Roteiro completo e status em [`specs/project/00-overview.md`](specs/project/00-overview.md).
 
 ## Como rodar
@@ -122,3 +122,5 @@ curl -X POST http://localhost:8080/ask \
 ## Documentação
 
 Regras de negócio, banco, endpoints, autenticação, LLM/RAG e etapas ficam em `specs/project/`. Comece por `specs/project/00-overview.md`.
+
+- [`cronograma_requisição.md`](cronograma_requisição.md) — passo a passo de requisições no Bruno.
