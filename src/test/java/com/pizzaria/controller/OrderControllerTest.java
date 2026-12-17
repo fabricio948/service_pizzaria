@@ -94,6 +94,19 @@ class OrderControllerTest {
     }
 
     @Test
+    void createOrderWithWrongFieldTypeReturns400() throws Exception {
+        String token = staffToken("order-wrong-type@test.com");
+
+        HttpResponse<String> response = post("/order", """
+                {"table":"abc"}
+                """, token);
+
+        assertEquals(400, response.statusCode());
+        JsonObject body = JsonParser.parseString(response.body()).getAsJsonObject();
+        assertEquals("Dados inválidos", body.get("message").getAsString());
+    }
+
+    @Test
     void listOrdersFiltersByDraft() throws Exception {
         String token = staffToken("order-list@test.com");
         String draftOrder = createOrder(token, 1, "Rascunho");
