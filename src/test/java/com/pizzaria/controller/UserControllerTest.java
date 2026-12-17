@@ -106,6 +106,22 @@ class UserControllerTest {
         assertEquals(401, response.statusCode());
     }
 
+    @Test
+    void meAcceptsCommonAuthorizationHeaderVariations() throws Exception {
+        register("variacoes@test.com");
+        String token = login("variacoes@test.com", "123456");
+
+        for (String header : java.util.List.of(
+                "Bearer Bearer " + token,
+                "Bearer   " + token,
+                "bearer " + token,
+                "Bearer \"" + token + "\"",
+                "Bearer '" + token + "'")) {
+            HttpResponse<String> response = getWithAuthorization("/me", header);
+            assertEquals(200, response.statusCode(), "header: " + header);
+        }
+    }
+
     private void register(String email) throws Exception {
         HttpResponse<String> response = post("/user", """
                 {"name":"Usuario Teste","email":"%s","password":"123456"}
@@ -134,11 +150,17 @@ class UserControllerTest {
     }
 
     private HttpResponse<String> get(String path, String token) throws Exception {
+        return token == null
+                ? getWithAuthorization(path, null)
+                : getWithAuthorization(path, "Bearer " + token);
+    }
+
+    private HttpResponse<String> getWithAuthorization(String path, String authorization) throws Exception {
         HttpRequest.Builder builder = HttpRequest.newBuilder()
                 .uri(URI.create("http://localhost:" + port + path))
                 .GET();
-        if (token != null) {
-            builder.header("Authorization", "Bearer " + token);
+        if (authorization != null) {
+            builder.header("Authorization", authorization);
         }
         return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
     }

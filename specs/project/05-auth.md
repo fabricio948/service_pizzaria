@@ -22,6 +22,10 @@ Abordagem simples: usamos do Spring Security **apenas** o módulo de criptografi
 
 Ordem importa: primeiro autentica (401), depois autoriza (403).
 
+## Cabeçalho Authorization
+
+O formato oficial é `Authorization: Bearer <token>`, com um único `Bearer` e o JWT sem aspas. Para não quebrar clientes que enviam o token com formatação diferente, o `AuthInterceptor` tolera espaços extras, `Bearer` repetido (`Bearer Bearer <token>`), variação de maiúsculas em `Bearer` e aspas em volta do token. Em todos os casos o JWT continua sendo validado (assinatura e expiração) — token ausente, inválido, expirado ou de outro segredo continua devolvendo **401**.
+
 ## Token
 
 - `sub` = id do usuário; claims extras: name, email.

@@ -19,7 +19,7 @@ import jakarta.servlet.http.HttpServletResponse;
 public class AuthInterceptor implements HandlerInterceptor {
 
     public static final String USER_ID_ATTRIBUTE = "userId";
-    private static final String BEARER_PREFIX = "Bearer ";
+    private static final String BEARER = "Bearer";
 
     private final TokenService tokenService;
     private final UserRepository userRepository;
@@ -36,12 +36,7 @@ public class AuthInterceptor implements HandlerInterceptor {
             return true;
         }
 
-        String header = request.getHeader(HttpHeaders.AUTHORIZATION);
-        if (header == null || !header.startsWith(BEARER_PREFIX)) {
-            throw new UnauthorizedException("Token ausente");
-        }
-
-        String token = header.substring(BEARER_PREFIX.length());
+        String token = extractToken(request.getHeader(HttpHeaders.AUTHORIZATION));
         String userId = tokenService.extractUserId(token);
         request.setAttribute(USER_ID_ATTRIBUTE, userId);
 
@@ -54,6 +49,35 @@ public class AuthInterceptor implements HandlerInterceptor {
             }
         }
         return true;
+    }
+
+    private String extractToken(String header) {
+        if (header == null) {
+            throw new UnauthorizedException("Token ausente");
+        }
+
+        String value = header.trim();
+        if (!startsWithBearer(value)) {
+            throw new UnauthorizedException("Token ausente");
+        }
+
+        // Tolera variações comuns de clientes: "Bearer" repetido e espaços extras
+        while (startsWithBearer(value)) {
+            value = value.substring(BEARER.length()).trim();
+        }
+
+        // Tolera aspas em volta do token (ex.: token salvo com JSON.stringify)
+        if (value.length() >= 2 && ((value.startsWith("\"") && value.endsWith("\""))
+                || (value.startsWith("'") && value.endsWith("'")))) {
+            value = value.substring(1, value.length() - 1).trim();
+        }
+        return value;
+    }
+
+    private boolean startsWithBearer(String value) {
+        return value.length() > BEARER.length()
+                && value.regionMatches(true, 0, BEARER, 0, BEARER.length())
+                && Character.isWhitespace(value.charAt(BEARER.length()));
     }
 
     private boolean requiresAdmin(Object handler) {
