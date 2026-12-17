@@ -88,6 +88,7 @@ A API aceita requisições de um frontend em outra origem (outra porta, host ou 
 - O preflight `OPTIONS` passa sem token; as rotas protegidas continuam exigindo `Authorization: Bearer <token>`. Não usamos cookies, então credentials não são necessárias.
 - A API escuta em `0.0.0.0` e o `docker-compose.yml` publica `APP_PORT` no host: o front acessa `http://<host>:<APP_PORT>`.
 - Depois de alterar `CORS_ALLOWED_ORIGINS`, recrie o container.
+- **Sirva o frontend por HTTP** (ex.: `python3 -m http.server 5500` ou a extensão Live Server) e abra por `http://localhost:...`. Não abra as páginas por `file://`: o navegador isola o `localStorage` por origem, o token salvo no login não é visto pelo dashboard e as rotas protegidas respondem 401.
 
 Detalhes em [`specs/project/03-endpoints.md`](specs/project/03-endpoints.md).
 

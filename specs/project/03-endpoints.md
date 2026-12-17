@@ -62,3 +62,4 @@ O frontend roda em outra origem (outra porta, host ou máquina), então o navega
 - Para restringir em produção, troque `*` pela origem do front, ex.: `CORS_ALLOWED_ORIGINS=http://localhost:5173`.
 - A API já escuta em todas as interfaces (`0.0.0.0`) e o `docker-compose.yml` publica `APP_PORT` no host, então o front consegue chamar `http://<host>:<APP_PORT>` de fora do container.
 - Depois de mudar `CORS_ALLOWED_ORIGINS` no `.env`, recrie o container para a variável valer.
+- O frontend deve ser servido por **HTTP** (ex.: `python3 -m http.server`, `npx serve`, Live Server), nunca aberto via `file://`. Em `file://` cada página pode ter uma origem opaca diferente e o `localStorage` não é compartilhado entre `login.html` e `dashboard.html`: o token fica só na página de login, o dashboard chama a API sem `Authorization`, recebe 401 e redireciona para `login.html?expired=true`. Servindo por HTTP todas as páginas compartilham a mesma origem e o mesmo token.

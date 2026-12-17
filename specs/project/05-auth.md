@@ -26,6 +26,8 @@ Ordem importa: primeiro autentica (401), depois autoriza (403).
 
 O formato oficial é `Authorization: Bearer <token>`, com um único `Bearer` e o JWT sem aspas. Para não quebrar clientes que enviam o token com formatação diferente, o `AuthInterceptor` tolera espaços extras, `Bearer` repetido (`Bearer Bearer <token>`), variação de maiúsculas em `Bearer` e aspas em volta do token. Em todos os casos o JWT continua sendo validado (assinatura e expiração) — token ausente, inválido, expirado ou de outro segredo continua devolvendo **401**.
 
+No frontend, guarde o token em `localStorage`/`sessionStorage` e envie em `Authorization: Bearer <token>`. As páginas do front precisam ser servidas pela mesma origem HTTP (não `file://`), senão o navegador não compartilha o storage entre elas e o token não chega às rotas protegidas.
+
 ## Token
 
 - `sub` = id do usuário; claims extras: name, email.
